@@ -43,71 +43,87 @@ To Install:
     /Users/<user_name>/Library/Preferences/Autodesk/flame/python/
 """
 
+from __future__ import annotations
+
 import socket
+from typing import Any
 
 import flame
 from PySide6 import QtWidgets
 
 TITLE = 'Copy Location'
 VERSION_INFO = (3, 0, 1)
-VERSION = '.'.join([str(num) for num in VERSION_INFO])
+VERSION = '.'.join(str(num) for num in VERSION_INFO)
 TITLE_VERSION = f'{TITLE} v{VERSION}'
 MESSAGE_PREFIX = '[PYTHON]'
 SEPARATOR = ' > '
 
 
-def message(string):
+def _message(string: str) -> None:
     """Print message to shell window and append global MESSAGE_PREFIX."""
     print(' '.join([MESSAGE_PREFIX, string]))
 
 
-def copy_to_clipboard(text):
-    """Self explanitory.  Only takes a string."""
-    qt_app_instance = QtWidgets.QApplication.instance()
-    qt_app_instance.clipboard().setText(text)
+def copy_to_clipboard(text: str) -> None:
+    """Self explanatory.  Only takes a string."""
+    QtWidgets.QApplication.clipboard().setText(text)
 
 
-def get_hostname():
+def get_hostname() -> str:
     """Return hostname without the domain."""
-    hostname = socket.gethostname().split('.')[0]
-
-    return hostname
+    return socket.gethostname().partition('.')[0]
 
 
-def find_parents(starting_item):
-    """Returns a list of parent object names ascending from right to left."""
-    current_item = starting_item
-    parents = [current_item.name.get_value()]
+def _item_name(item: Any) -> str:
+    """Return the name of a Flame object as a string.
 
-    while current_item.parent:
-        if isinstance(current_item.parent, flame.PyProject):
-            parents.insert(0, current_item.parent.name)  # already a string
-        else:
-            parents.insert(0, current_item.parent.name.get_value())
-
-        current_item = current_item.parent
-
-    parents.insert(0, get_hostname())  # make hostname the root
-
-    return parents
+    A project's name is already a string.  The other items hold their name in
+    an attribute, which needs get_value().
+    """
+    name = item.name
+    return name if isinstance(name, str) else name.get_value()
 
 
-def copy_locations(selection):
-    """The main function of this script."""
-    message(TITLE_VERSION)
-    message(f'Script called from {__file__}')
+def location_names(item: Any, hostname: str) -> list[str]:
+    """Return the names from the hostname down to the item.
 
+    Args:
+        item: Flame object to start from.  Its parents are followed up to the
+            project.
+        hostname: Name to put first, as the root of the location.
+
+    Returns:
+        Names ordered from the hostname on the left to the item on the right.
+    """
+    names = [_item_name(item)]
+    while parent := item.parent:
+        names.append(_item_name(parent))
+        item = parent
+    names.append(hostname)
+    return list(reversed(names))
+
+
+def copy_locations(selection: list[Any]) -> None:
+    """Copy the location of each selected item to the clipboard.
+
+    Args:
+        selection: Flame objects selected in the Media Panel.
+    """
+    _message(TITLE_VERSION)
+    _message(f'Script called from {__file__}')
+
+    hostname = get_hostname()
     paths = []
 
     for item in selection:
-        location_path = SEPARATOR.join(find_parents(item))
-        message(location_path)
-        paths.append(location_path)
+        path = SEPARATOR.join(location_names(item, hostname))
+        _message(path)
+        paths.append(path)
 
     copy_to_clipboard('\n'.join(paths))
 
-    message('Copied to clipboard!')
-    message('Done!')
+    _message('Copied to clipboard!')
+    _message('Done!')
 
 
 def scope_item(selection):
