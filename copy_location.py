@@ -58,6 +58,18 @@ TITLE_VERSION = f'{TITLE} v{VERSION}'
 MESSAGE_PREFIX = '[PYTHON]'
 SEPARATOR = ' > '
 
+MEDIA_PANEL_OBJECTS = (
+    flame.PyBatch,
+    flame.PyBatchIteration,
+    flame.PyClip,
+    flame.PyDesktop,
+    flame.PyFolder,
+    flame.PyLibrary,
+    flame.PyReel,
+    flame.PyReelGroup,
+    flame.PyWorkspace,
+)
+
 
 def _message(string: str) -> None:
     """Print message to shell window and append global MESSAGE_PREFIX."""
@@ -126,27 +138,19 @@ def copy_locations(selection: list[Any]) -> None:
     _message('Done!')
 
 
-def scope_item(selection):
+def scope_selection_media_panel(selection: list[Any]) -> bool:
     """Test for matches."""
-    valid_objects = (
-            flame.PyBatch,
-            flame.PyBatchIteration,
-            flame.PyClip,
-            flame.PyDesktop,
-            flame.PyFolder,
-            flame.PyLibrary,
-            flame.PyReel,
-            flame.PyReelGroup,
-            flame.PyWorkspace)
-
-    return all(isinstance(item, valid_objects) for item in selection)
+    return all(isinstance(item, MEDIA_PANEL_OBJECTS) for item in selection)
 
 
-def get_media_panel_custom_ui_actions():
-    """Add right click menu item."""
-    return [{'name': 'Copy...',
-             'actions': [{'name': 'Location to Clipboard',
-                          'isVisible': scope_item,
-                          'execute': copy_locations,
-                          'minimumVersion': '2025'}]
-            }]
+def get_media_panel_custom_ui_actions() -> list[dict[str, Any]]:
+    """Add right click menu item to Media Panel or Desktop."""
+    menu_name = 'Copy...'
+    action = {
+        'name': 'Location to Clipboard',
+        'isVisible': scope_selection_media_panel,
+        'execute': copy_locations,
+        'minimumVersion': '2025',
+    }
+    menu = {'name': menu_name, 'actions': [action]}
+    return [menu]
