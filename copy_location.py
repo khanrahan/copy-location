@@ -72,17 +72,17 @@ MEDIA_PANEL_OBJECTS = (
 
 
 def _message(string: str) -> None:
-    """Print message to shell window and append global MESSAGE_PREFIX."""
-    print(' '.join([MESSAGE_PREFIX, string]))
+    """Print message to shell window, led by the global MESSAGE_PREFIX."""
+    print(MESSAGE_PREFIX, string)
 
 
 def copy_to_clipboard(text: str) -> None:
-    """Self explanatory.  Only takes a string."""
+    """Copy a string to the clipboard."""
     QtWidgets.QApplication.clipboard().setText(text)
 
 
 def get_hostname() -> str:
-    """Return hostname without the domain."""
+    """Return the hostname without the domain."""
     return socket.gethostname().partition('.')[0]
 
 
@@ -139,7 +139,11 @@ def copy_locations(selection: list[Any]) -> None:
 
 
 def scope_selection_media_panel(selection: list[Any]) -> bool:
-    """Test for matches."""
+    """Return whether every selected item is a valid Media Panel object.
+
+    Args:
+        selection: Flame objects selected in the Media Panel.
+    """
     return all(isinstance(item, MEDIA_PANEL_OBJECTS) for item in selection)
 
 
