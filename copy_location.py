@@ -122,6 +122,8 @@ def location_names(item: Any, hostname: str) -> list[str]:
 def copy_locations(selection: list[Any]) -> None:
     """Copy the location of each selected item to the clipboard.
 
+    If no items are selected, the clipboard is left as it was.
+
     Args:
         selection: Flame objects selected in the Media Panel.
     """
@@ -136,9 +138,12 @@ def copy_locations(selection: list[Any]) -> None:
         _message(path)
         paths.append(path)
 
-    copy_to_clipboard('\n'.join(paths))
+    if paths:
+        copy_to_clipboard('\n'.join(paths))
+        _message('Copied to clipboard!')
+    else:
+        _message('No items selected.  Clipboard left as it was.')
 
-    _message('Copied to clipboard!')
     _message('Done!')
 
 
