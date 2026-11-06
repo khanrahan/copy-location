@@ -1,6 +1,6 @@
 """
 Script Name: Copy Location
-Written By: Kieran Hanrahan
+Written by: Kieran Hanrahan
 
 Script Version: 3.0.1
 Flame Version: 2025
@@ -12,7 +12,8 @@ Update Date: 05.09.25
 
 Description:
 
-    Copy location of item inside of Flame (as opposed to the path in the file system).
+    Copy location of item inside of Flame (as opposed to the path in the file
+    system).
 
 Available for the following items:
 
@@ -25,11 +26,14 @@ Available for the following items:
     Reels
     Reel Groups
     Sequences
+    Workspaces
 
 Menus:
 
-    Right-click selected items on the Desktop --> Copy... --> Location to Clipboard
-    Right-click selected items in the Media Panel --> Copy... --> Location to Clipboard
+    Right-click selected items on the Desktop -->
+        Copy... --> Location to Clipboard
+    Right-click selected items in the Media Panel -->
+        Copy... --> Location to Clipboard
 
 To Install:
 
@@ -41,7 +45,7 @@ To Install:
 
     For a specific user on Mac, copy this file to:
     /Users/<user_name>/Library/Preferences/Autodesk/flame/python/
-"""
+"""  # noqa: D205, D212, D415
 
 from __future__ import annotations
 
