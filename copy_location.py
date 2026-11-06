@@ -150,7 +150,7 @@ def get_media_panel_custom_ui_actions() -> list[dict[str, Any]]:
         'name': 'Location to Clipboard',
         'isVisible': scope_selection_media_panel,
         'execute': copy_locations,
-        'minimumVersion': '2025',
+        'minimumVersion': '2025.0.0.0',
     }
     menu = {'name': menu_name, 'actions': [action]}
     return [menu]
