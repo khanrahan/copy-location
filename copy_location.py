@@ -2,13 +2,13 @@
 Script Name: Copy Location
 Written by: Kieran Hanrahan
 
-Script Version: 3.0.1
+Script Version: 3.0.2
 Flame Version: 2025
 
 URL: http://github.com/khanrahan/copy-location
 
 Creation Date: 04.21.23
-Update Date: 05.09.25
+Update Date: 12.19.26
 
 Description:
 
@@ -57,7 +57,7 @@ import flame
 from PySide6 import QtWidgets
 
 TITLE = 'Copy Location'
-VERSION_INFO = (3, 0, 1)
+VERSION_INFO = (3, 0, 2)
 VERSION = '.'.join(str(num) for num in VERSION_INFO)
 TITLE_VERSION = f'{TITLE} v{VERSION}'
 MESSAGE_PREFIX = '[PYTHON]'
