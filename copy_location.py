@@ -49,6 +49,7 @@ To Install:
 
 from __future__ import annotations
 
+import ipaddress
 import socket
 from typing import Any
 
@@ -87,7 +88,26 @@ def copy_to_clipboard(text: str) -> None:
 
 def get_hostname() -> str:
     """Return the hostname without the domain."""
-    return socket.gethostname().partition('.')[0]
+    return hostname_short(socket.gethostname())
+
+
+def hostname_short(hostname: str) -> str:
+    """Remove the domain from a hostname.
+
+    An IP address is returned whole, since its dots don't separate a domain.
+
+    Args:
+        hostname: A hostname, such as `flame01.studio.com`, or an IP address.
+
+    Returns:
+        The hostname up to its first dot, such as `flame01`, or the whole IP
+        address.
+    """
+    try:
+        ipaddress.ip_address(hostname)
+    except ValueError:
+        return hostname.partition('.')[0]
+    return hostname
 
 
 def _item_name(item: Any) -> str:
